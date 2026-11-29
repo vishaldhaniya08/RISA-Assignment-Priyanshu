@@ -1,0 +1,29 @@
+# One-click deploy on Render (https://render.com) — "New > Blueprint" and point it at this repo.
+# Set ANTHROPIC_API_KEY or GEMINI_API_KEY in the dashboard (sync: false keeps them out of git).
+# Free plan note: the filesystem is ephemeral, so edits reset when the instance restarts or redeploys.
+# For durable persistence switch to a paid plan and uncomment the disk block (mounted at DATA_DIR).
+services:
+  - type: web
+    name: campusfest-growth-center
+    runtime: node
+    rootDir: growth-center
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node --disable-warning=ExperimentalWarning server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: DATA_DIR
+        value: /opt/render/project/src/growth-center/data
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: APP_PASSWORD
+        sync: false
+    # disk:
+    #   name: growth-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # (then set DATA_DIR=/var/data)

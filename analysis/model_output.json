@@ -1,0 +1,775 @@
+{
+  "generated_at": "2026-11-29T08:09:46.739Z",
+  "evidence_2025": {
+    "totals": {
+      "spend": 274000,
+      "leads": 3500,
+      "registrations": 2800,
+      "registered_visitors": 1925,
+      "walk_ins": 125,
+      "visitors": 2050,
+      "attendance_rate": 0.6875,
+      "no_show_rate": 0.3125,
+      "cpv": 133.65853658536585,
+      "gate_unresolved_confirmed": 60,
+      "day1_share": 0.697560975609756,
+      "peak_admissions_per_hour": 400,
+      "warm_unregistered_share": 0.1697142857142857,
+      "referral_k": 0.14285714285714285
+    },
+    "channels": {
+      "C01": {
+        "name": "Campus Ambassadors",
+        "spend": 42000,
+        "leads": 600,
+        "registrations": 520,
+        "visitors": 390,
+        "lead_to_reg": 0.8666666666666667,
+        "attendance": 0.75,
+        "cpl": 70,
+        "cpv": 107.6923076923077,
+        "opt_out": 0.03,
+        "impressions": 136929,
+        "impressions_per_lead": 228.215
+      },
+      "C02": {
+        "name": "Paid Social",
+        "spend": 93000,
+        "leads": 960,
+        "registrations": 680,
+        "visitors": 340,
+        "lead_to_reg": 0.7083333333333334,
+        "attendance": 0.5,
+        "cpl": 96.875,
+        "cpv": 273.52941176470586,
+        "opt_out": 0.1219,
+        "impressions": 325693,
+        "impressions_per_lead": 339.26354166666664
+      },
+      "C03": {
+        "name": "Creator Partners",
+        "spend": 59000,
+        "leads": 490,
+        "registrations": 350,
+        "visitors": 175,
+        "lead_to_reg": 0.7142857142857143,
+        "attendance": 0.5,
+        "cpl": 120.40816326530613,
+        "cpv": 337.14285714285717,
+        "opt_out": 0.0878,
+        "impressions": 209666,
+        "impressions_per_lead": 427.8897959183673
+      },
+      "C04": {
+        "name": "College Partnerships",
+        "spend": 31000,
+        "leads": 500,
+        "registrations": 450,
+        "visitors": 385,
+        "lead_to_reg": 0.9,
+        "attendance": 0.8555555555555555,
+        "cpl": 62,
+        "cpv": 80.51948051948052,
+        "opt_out": 0.032,
+        "impressions": 150205,
+        "impressions_per_lead": 300.41
+      },
+      "C05": {
+        "name": "Student Referrals",
+        "spend": 19000,
+        "leads": 410,
+        "registrations": 350,
+        "visitors": 275,
+        "lead_to_reg": 0.8536585365853658,
+        "attendance": 0.7857142857142857,
+        "cpl": 46.34146341463415,
+        "cpv": 69.0909090909091,
+        "opt_out": 0.0341,
+        "impressions": 72438,
+        "impressions_per_lead": 176.6780487804878
+      },
+      "C06": {
+        "name": "Organic Search",
+        "spend": 14000,
+        "leads": 290,
+        "registrations": 250,
+        "visitors": 195,
+        "lead_to_reg": 0.8620689655172413,
+        "attendance": 0.78,
+        "cpl": 48.275862068965516,
+        "cpv": 71.7948717948718,
+        "opt_out": 0.0379,
+        "impressions": 68402,
+        "impressions_per_lead": 235.86896551724138
+      },
+      "C07": {
+        "name": "Community Groups",
+        "spend": 16000,
+        "leads": 250,
+        "registrations": 200,
+        "visitors": 165,
+        "lead_to_reg": 0.8,
+        "attendance": 0.825,
+        "cpl": 64,
+        "cpv": 96.96969696969697,
+        "opt_out": 0.04,
+        "impressions": 65682,
+        "impressions_per_lead": 262.728
+      }
+    }
+  },
+  "assumptions": {
+    "budget_cash_inr": 300000,
+    "elasticity": 0.7,
+    "elasticity_campus_stretch": 0.85,
+    "venue_daily_capacity": 3000,
+    "walk_ins_2025": 125
+  },
+  "parameters_conservative_vs_stretch": {
+    "no_show_reduction": [
+      0.12,
+      0.27
+    ],
+    "gate_recovery_share": [
+      0.5,
+      0.67
+    ],
+    "campus_beta": [
+      0.7,
+      0.85
+    ],
+    "referral_k": [
+      0.143,
+      0.2
+    ],
+    "recovery_conversion": [
+      0.15,
+      0.3
+    ],
+    "sponsor_activations": [
+      2,
+      4
+    ],
+    "walk_ins": [
+      150,
+      250
+    ]
+  },
+  "status_quo": {
+    "channels": [
+      {
+        "cid": "C01",
+        "name": "Campus Ambassadors",
+        "spend_2025": 42000,
+        "spend": 45985,
+        "beta": 0.7,
+        "leads": 639,
+        "registrations": 554,
+        "attendance": 0.75,
+        "visitors": 416,
+        "cpv": 111
+      },
+      {
+        "cid": "C02",
+        "name": "Paid Social",
+        "spend_2025": 93000,
+        "spend": 101825,
+        "beta": 0.7,
+        "leads": 1023,
+        "registrations": 725,
+        "attendance": 0.5,
+        "visitors": 362,
+        "cpv": 281
+      },
+      {
+        "cid": "C03",
+        "name": "Creator Partners",
+        "spend_2025": 59000,
+        "spend": 64599,
+        "beta": 0.7,
+        "leads": 522,
+        "registrations": 373,
+        "attendance": 0.5,
+        "visitors": 186,
+        "cpv": 346
+      },
+      {
+        "cid": "C04",
+        "name": "College Partnerships",
+        "spend_2025": 31000,
+        "spend": 33942,
+        "beta": 0.7,
+        "leads": 533,
+        "registrations": 479,
+        "attendance": 0.8555555555555555,
+        "visitors": 410,
+        "cpv": 83
+      },
+      {
+        "cid": "C05",
+        "name": "Student Referrals",
+        "spend_2025": 19000,
+        "spend": 20803,
+        "beta": 0.7,
+        "leads": 437,
+        "registrations": 373,
+        "attendance": 0.7857142857142857,
+        "visitors": 293,
+        "cpv": 71
+      },
+      {
+        "cid": "C06",
+        "name": "Organic Search",
+        "spend_2025": 14000,
+        "spend": 15328,
+        "beta": 0.7,
+        "leads": 309,
+        "registrations": 266,
+        "attendance": 0.78,
+        "visitors": 208,
+        "cpv": 74
+      },
+      {
+        "cid": "C07",
+        "name": "Community Groups",
+        "spend_2025": 16000,
+        "spend": 17518,
+        "beta": 0.7,
+        "leads": 266,
+        "registrations": 213,
+        "attendance": 0.825,
+        "visitors": 176,
+        "cpv": 100
+      }
+    ],
+    "programmes": {},
+    "recovery_registrations": 0,
+    "sponsor_leads": 0,
+    "sponsor_registrations": 0,
+    "gate_recovered": 0,
+    "walk_ins": 125,
+    "attendance_rate": 0.6874997342908725,
+    "totals": {
+      "spend": 300000,
+      "leads": 3729,
+      "registrations": 2983,
+      "visitors": 2176,
+      "cpv": 138,
+      "growth_vs_2025": 0.061518426599195264,
+      "impressions_needed": 1096431
+    },
+    "capacity": {
+      "unique_visitor_cap": 4301,
+      "utilisation": 0.505990450012283,
+      "day1_peak": 1518,
+      "gate_peak_per_hour": 425
+    }
+  },
+  "after_cut": {
+    "channels": [
+      {
+        "cid": "C01",
+        "name": "Campus Ambassadors",
+        "spend_2025": 42000,
+        "spend": 45985,
+        "beta": 0.7,
+        "leads": 639,
+        "registrations": 554,
+        "attendance": 0.75,
+        "visitors": 416,
+        "cpv": 111
+      },
+      {
+        "cid": "C02",
+        "name": "Paid Social",
+        "spend_2025": 93000,
+        "spend": 30000,
+        "beta": 0.7,
+        "leads": 435,
+        "registrations": 308,
+        "attendance": 0.5,
+        "visitors": 154,
+        "cpv": 195
+      },
+      {
+        "cid": "C03",
+        "name": "Creator Partners",
+        "spend_2025": 59000,
+        "spend": 15000,
+        "beta": 0.7,
+        "leads": 188,
+        "registrations": 134,
+        "attendance": 0.5,
+        "visitors": 67,
+        "cpv": 224
+      },
+      {
+        "cid": "C04",
+        "name": "College Partnerships",
+        "spend_2025": 31000,
+        "spend": 33942,
+        "beta": 0.7,
+        "leads": 533,
+        "registrations": 479,
+        "attendance": 0.8555555555555555,
+        "visitors": 410,
+        "cpv": 83
+      },
+      {
+        "cid": "C05",
+        "name": "Student Referrals",
+        "spend_2025": 19000,
+        "spend": 20803,
+        "beta": 0.7,
+        "leads": 437,
+        "registrations": 373,
+        "attendance": 0.7857142857142857,
+        "visitors": 293,
+        "cpv": 71
+      },
+      {
+        "cid": "C06",
+        "name": "Organic Search",
+        "spend_2025": 14000,
+        "spend": 15328,
+        "beta": 0.7,
+        "leads": 309,
+        "registrations": 266,
+        "attendance": 0.78,
+        "visitors": 208,
+        "cpv": 74
+      },
+      {
+        "cid": "C07",
+        "name": "Community Groups",
+        "spend_2025": 16000,
+        "spend": 17518,
+        "beta": 0.7,
+        "leads": 266,
+        "registrations": 213,
+        "attendance": 0.825,
+        "visitors": 176,
+        "cpv": 100
+      }
+    ],
+    "programmes": {},
+    "recovery_registrations": 0,
+    "sponsor_leads": 0,
+    "sponsor_registrations": 0,
+    "gate_recovered": 0,
+    "walk_ins": 125,
+    "attendance_rate": 0.7402736271251621,
+    "totals": {
+      "spend": 178576,
+      "leads": 2807,
+      "registrations": 2328,
+      "visitors": 1848,
+      "cpv": 97,
+      "growth_vs_2025": -0.09830711119262348,
+      "impressions_needed": 753906
+    },
+    "capacity": {
+      "unique_visitor_cap": 4301,
+      "utilisation": 0.42980694366484945,
+      "day1_peak": 1289,
+      "gate_peak_per_hour": 361
+    }
+  },
+  "base": {
+    "channels": [
+      {
+        "cid": "C01",
+        "name": "Campus Ambassadors",
+        "spend_2025": 42000,
+        "spend": 50000,
+        "beta": 0.7,
+        "leads": 678,
+        "registrations": 587,
+        "attendance": 0.78,
+        "visitors": 458,
+        "cpv": 109
+      },
+      {
+        "cid": "C02",
+        "name": "Paid Social",
+        "spend_2025": 93000,
+        "spend": 30000,
+        "beta": 0.7,
+        "leads": 435,
+        "registrations": 308,
+        "attendance": 0.56,
+        "visitors": 172,
+        "cpv": 174
+      },
+      {
+        "cid": "C03",
+        "name": "Creator Partners",
+        "spend_2025": 59000,
+        "spend": 15000,
+        "beta": 0.7,
+        "leads": 188,
+        "registrations": 134,
+        "attendance": 0.56,
+        "visitors": 75,
+        "cpv": 200
+      },
+      {
+        "cid": "C04",
+        "name": "College Partnerships",
+        "spend_2025": 31000,
+        "spend": 65000,
+        "beta": 0.7,
+        "leads": 840,
+        "registrations": 756,
+        "attendance": 0.8728888888888888,
+        "visitors": 660,
+        "cpv": 99
+      },
+      {
+        "cid": "C05",
+        "name": "Student Referrals",
+        "spend_2025": 19000,
+        "spend": 45000,
+        "beta": 0.7,
+        "leads": 750,
+        "registrations": 640,
+        "attendance": 0.8114285714285714,
+        "visitors": 519,
+        "cpv": 87
+      },
+      {
+        "cid": "C06",
+        "name": "Organic Search",
+        "spend_2025": 14000,
+        "spend": 15000,
+        "beta": 0.7,
+        "leads": 304,
+        "registrations": 262,
+        "attendance": 0.8064,
+        "visitors": 212,
+        "cpv": 71
+      },
+      {
+        "cid": "C07",
+        "name": "Community Groups",
+        "spend_2025": 16000,
+        "spend": 25000,
+        "beta": 0.7,
+        "leads": 342,
+        "registrations": 273,
+        "attendance": 0.846,
+        "visitors": 231,
+        "cpv": 108
+      }
+    ],
+    "programmes": {
+      "Show-up engine + gate lanes": 40000,
+      "Recovery retargeting + 1-tap registration": 15000
+    },
+    "recovery_registrations": 90,
+    "sponsor_leads": 200,
+    "sponsor_registrations": 140,
+    "gate_recovered": 34,
+    "walk_ins": 150,
+    "attendance_rate": 0.7816719544511144,
+    "totals": {
+      "spend": 300000,
+      "leads": 3736,
+      "registrations": 3191,
+      "visitors": 2679,
+      "cpv": 112,
+      "growth_vs_2025": 0.306606272080419,
+      "impressions_needed": 928844
+    },
+    "capacity": {
+      "unique_visitor_cap": 4301,
+      "utilisation": 0.622815656358333,
+      "day1_peak": 1868,
+      "gate_peak_per_hour": 523
+    },
+    "waterfall": [
+      {
+        "step": "2025 actual (data)",
+        "visitors": 2050
+      },
+      {
+        "step": "Status quo: 2025 mix scaled to ₹3.0L",
+        "visitors": 2176,
+        "delta": 126
+      },
+      {
+        "step": "Stop broad paid prospecting + flat-fee creators (frees ₹1.21L)",
+        "visitors": 1848,
+        "delta": -328
+      },
+      {
+        "step": "B1 Campus Engine (60+ Bengaluru colleges)",
+        "visitors": 2110,
+        "delta": 262
+      },
+      {
+        "step": "B2 Squad Referral Loop",
+        "visitors": 2320,
+        "delta": 210
+      },
+      {
+        "step": "B3 Show-up Engine",
+        "visitors": 2436,
+        "delta": 116
+      },
+      {
+        "step": "B4 Sponsor & Community Amplification + Day-of Walk-ins",
+        "visitors": 2612,
+        "delta": 176
+      },
+      {
+        "step": "B5 Warm-audience Recovery",
+        "visitors": 2679,
+        "delta": 67
+      }
+    ]
+  },
+  "stretch": {
+    "channels": [
+      {
+        "cid": "C01",
+        "name": "Campus Ambassadors",
+        "spend_2025": 42000,
+        "spend": 50000,
+        "beta": 0.85,
+        "leads": 696,
+        "registrations": 603,
+        "attendance": 0.8175,
+        "visitors": 493,
+        "cpv": 101
+      },
+      {
+        "cid": "C02",
+        "name": "Paid Social",
+        "spend_2025": 93000,
+        "spend": 30000,
+        "beta": 0.7,
+        "leads": 435,
+        "registrations": 308,
+        "attendance": 0.635,
+        "visitors": 196,
+        "cpv": 153
+      },
+      {
+        "cid": "C03",
+        "name": "Creator Partners",
+        "spend_2025": 59000,
+        "spend": 15000,
+        "beta": 0.7,
+        "leads": 188,
+        "registrations": 134,
+        "attendance": 0.635,
+        "visitors": 85,
+        "cpv": 176
+      },
+      {
+        "cid": "C04",
+        "name": "College Partnerships",
+        "spend_2025": 31000,
+        "spend": 65000,
+        "beta": 0.85,
+        "leads": 938,
+        "registrations": 844,
+        "attendance": 0.8945555555555555,
+        "visitors": 755,
+        "cpv": 86
+      },
+      {
+        "cid": "C05",
+        "name": "Student Referrals",
+        "spend_2025": 19000,
+        "spend": 45000,
+        "beta": 0.7,
+        "leads": 750,
+        "registrations": 640,
+        "attendance": 0.8435714285714285,
+        "visitors": 540,
+        "cpv": 83
+      },
+      {
+        "cid": "C06",
+        "name": "Organic Search",
+        "spend_2025": 14000,
+        "spend": 15000,
+        "beta": 0.7,
+        "leads": 304,
+        "registrations": 262,
+        "attendance": 0.8394,
+        "visitors": 220,
+        "cpv": 68
+      },
+      {
+        "cid": "C07",
+        "name": "Community Groups",
+        "spend_2025": 16000,
+        "spend": 25000,
+        "beta": 0.7,
+        "leads": 342,
+        "registrations": 273,
+        "attendance": 0.87225,
+        "visitors": 238,
+        "cpv": 105
+      }
+    ],
+    "programmes": {
+      "Show-up engine + gate lanes": 40000,
+      "Recovery retargeting + 1-tap registration": 15000
+    },
+    "recovery_registrations": 186,
+    "sponsor_leads": 400,
+    "sponsor_registrations": 280,
+    "gate_recovered": 51,
+    "walk_ins": 250,
+    "attendance_rate": 0.8176415253221689,
+    "totals": {
+      "spend": 300000,
+      "leads": 4052,
+      "registrations": 3531,
+      "visitors": 3188,
+      "cpv": 94,
+      "growth_vs_2025": 0.5551486214102181,
+      "impressions_needed": 962569
+    },
+    "capacity": {
+      "unique_visitor_cap": 4301,
+      "utilisation": 0.7412875095388706,
+      "day1_peak": 2224,
+      "gate_peak_per_hour": 622
+    },
+    "waterfall": [
+      {
+        "step": "2025 actual (data)",
+        "visitors": 2050
+      },
+      {
+        "step": "Status quo: 2025 mix scaled to ₹3.0L",
+        "visitors": 2176,
+        "delta": 126
+      },
+      {
+        "step": "Stop broad paid prospecting + flat-fee creators (frees ₹1.21L)",
+        "visitors": 1848,
+        "delta": -328
+      },
+      {
+        "step": "B1 Campus Engine (60+ Bengaluru colleges)",
+        "visitors": 2197,
+        "delta": 349
+      },
+      {
+        "step": "B2 Squad Referral Loop",
+        "visitors": 2407,
+        "delta": 210
+      },
+      {
+        "step": "B3 Show-up Engine",
+        "visitors": 2647,
+        "delta": 240
+      },
+      {
+        "step": "B4 Sponsor & Community Amplification + Day-of Walk-ins",
+        "visitors": 3042,
+        "delta": 395
+      },
+      {
+        "step": "B5 Warm-audience Recovery",
+        "visitors": 3188,
+        "delta": 146
+      }
+    ]
+  },
+  "bets": [
+    {
+      "id": "B1",
+      "name": "Campus Engine (60+ Bengaluru colleges)",
+      "short": "Campus engine",
+      "concept": "Scale the two best channels across Bengaluru's college base: club/fest-committee partnerships with group bundles (10+ registrations unlock a stage slot or fast lane) and ambassadors paid per VERIFIED attendee, not per sign-up.",
+      "evidence": "College Partnerships + Ambassadors: 87–90% lead→registration, 75–86% attendance, ₹81–108 per visitor; Bengaluru Urban has the most colleges of any district (1,106).",
+      "kpis": "Registrations per partner college per week, lead→registration, attendance by college, cost per verified visitor",
+      "incremental_visitors_base": 277,
+      "incremental_visitors_stretch": 391,
+      "cash_inr": 35073,
+      "team_weeks": 10,
+      "confidence": 0.9,
+      "visitors_per_10k": 111.5,
+      "expected_value": 301,
+      "ev_per_team_week": 30
+    },
+    {
+      "id": "B2",
+      "name": "Squad Referral Loop",
+      "short": "Squad referrals",
+      "concept": "Every registrant gets a personal invite link; a squad of 4 unlocks a fast lane + sponsor-funded food voucher. Rewards pay out on the friend's verified check-in.",
+      "evidence": "Student Referrals had the lowest cost per visitor (₹69) and 79% attendance; 2025 k ≈ 0.14 referral registrations per other registration.",
+      "kpis": "Share rate, invites per registrant, invite→registration, k-factor, referred attendance",
+      "incremental_visitors_base": 226,
+      "incremental_visitors_stretch": 242,
+      "cash_inr": 24197,
+      "team_weeks": 3,
+      "confidence": 0.7,
+      "visitors_per_10k": 100,
+      "expected_value": 164,
+      "ev_per_team_week": 55
+    },
+    {
+      "id": "B3",
+      "name": "Show-up Engine",
+      "short": "Show-up engine",
+      "concept": "Treat attendance, not registration, as the conversion: WhatsApp reminder cadence (T-7 reconfirm, T-2 QR pass + plan-your-day, T-0 live updates), auto-release of seats from the waitlist, squad check-in, pre-verified QR fast lanes and a gate help desk.",
+      "evidence": "875 registered no-shows (31%) — the largest leak; 60 confirmed registrants never cleared the gate; current email nurture shows no attendance difference (69.0% vs 68.7%).",
+      "kpis": "T-7 reconfirmation rate, QR-pass downloads, cancellation rate, predicted show-up, gate wait time",
+      "incremental_visitors_base": 130,
+      "incremental_visitors_stretch": 289,
+      "cash_inr": 40000,
+      "team_weeks": 4,
+      "confidence": 0.7,
+      "visitors_per_10k": 72.3,
+      "expected_value": 147,
+      "ev_per_team_week": 37
+    },
+    {
+      "id": "B4",
+      "name": "Sponsor & Community Amplification + Day-of Walk-ins",
+      "short": "Amplify + walk-ins",
+      "concept": "Sponsors push the fest to their own audiences (in-store, app, social) in exchange for activation slots; student communities (dance, music, coding clubs, hostels/PGs) get group codes; street teams at nearby metro exits convert walk-ins with on-spot QR registration.",
+      "evidence": "2025 had 3 sponsor-linked attendee activations (no measured uplift yet); 125 walk-ins arrived with zero campaign spend; Community Groups attended at 82.5%.",
+      "kpis": "Leads per sponsor push (unique codes), community group codes redeemed, walk-in registrations per hour",
+      "incremental_visitors_base": 178,
+      "incremental_visitors_stretch": 398,
+      "cash_inr": 7154,
+      "team_weeks": 4,
+      "confidence": 0.5,
+      "visitors_per_10k": 556.3,
+      "expected_value": 144,
+      "ev_per_team_week": 36
+    },
+    {
+      "id": "B5",
+      "name": "Warm-audience Recovery",
+      "short": "Warm recovery",
+      "concept": "Re-point paid media from cold prospecting to retargeting warm people (landing-page visitors, abandoned registration starts, brochure-only downloaders) with a one-tap WhatsApp registration; creators move to pay-per-verified-attendee codes.",
+      "evidence": "594 warm leads (275 abandoned starts + 319 brochure-only) never registered; 176 clicked a reminder email but never completed.",
+      "kpis": "Recovered registrations, cost per recovered registration, start→complete rate, retargeting CTR",
+      "incremental_visitors_base": 67,
+      "incremental_visitors_stretch": 146,
+      "cash_inr": 15000,
+      "team_weeks": 2,
+      "confidence": 0.8,
+      "visitors_per_10k": 97.3,
+      "expected_value": 85,
+      "ev_per_team_week": 43
+    }
+  ],
+  "ranking": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5"
+  ]
+}

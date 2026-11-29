@@ -1,0 +1,97 @@
+CAMPUSFEST GROWTH CENTER — SUBMISSION CHECKLIST
+RISA Labs, Associate PM (Growth) assignment · Challenge A (Attendee Growth) · Bengaluru
+=====================================================================================
+
+IMPORTANT: the zip alone is NOT a complete submission.
+The assignment asks for 3 things:
+  1. Three-slide PDF ............ slides/CampusFest_Growth_Strategy_Priyanshu_Badal.pdf   (READY)
+  2. Working product LINK ....... a public URL to the app                       (YOU MUST CREATE — step C)
+  3. README ..................... README.md                                     (READY)
+Submit the zip (code + README + PDF) AND the live link AND the PDF on its own.
+
+
+STATUS (checked before writing this file)
+-----------------------------------------
+[x] Automated tests: 16/16 pass           (cd growth-center && npm test)
+[x] Number verification: all match        (cd growth-center && npm run verify)
+[x] No secrets in the folder: no .env file, no database file
+[x] Slides fit 3 pages, name "Priyanshu Badal" on slide 1
+[ ] AI chatbot tested with a REAL model   -> step B (only tested with a scripted test model so far)
+[ ] Public link                           -> step C
+
+
+STEP A — Check the content is yours and correct (10 min)
+--------------------------------------------------------
+[ ] Open slides/CampusFest_Growth_Strategy_Priyanshu_Badal.pdf and read all 3 slides.
+[ ] Name on slide 1 is right. To change it:
+      edit  const CANDIDATE = 'Priyanshu Badal';  in slides/build.mjs, then run
+      node slides/build.mjs  and  node slides/render-pdf.cjs   (needs: npm i puppeteer)
+      (or ask Claude to regenerate it)
+[ ] You agree with the choices: Challenge A (attendee growth) and Bengaluru.
+[ ] Read README.md once end-to-end — you will be asked about it.
+
+
+STEP B — Turn on and test the AI chatbot (15 min)  *** most important ***
+--------------------------------------------------------------------------
+[ ] Get a free key: aistudio.google.com -> "Get API key".
+[ ] cd growth-center
+    cp .env.example .env         (then put your key after GEMINI_API_KEY=)
+    npm install
+    npm start                    -> open http://localhost:3000
+[ ] Set "As of" -> Jump to -> Mid-campaign (20 Mar), click "Ask the analyst", and ask:
+      1. Give me a 30-second status: are we on track for the targets?
+      2. Which campaigns should we scale, fix or stop — and why?
+      3. Why is Paid Social only a FIX if its cost per registration is close to the blend?
+      4. Create tasks for the top 2 fixes, with owners and due dates.   -> click Confirm
+      5. Did that go through?
+      6. What is our attendance rate by gender?   (it should say the data has no gender)
+[ ] Check numbers in answers match the dashboard (e.g. 2,050 visitors as of 20 Apr).
+[ ] If the chatbot shows an error, copy it and ask Claude to fix it.
+    (Model-name error -> add GEMINI_MODEL=gemini-2.5-flash, or a name shown in AI Studio, to .env)
+[ ] Delete the .env file (or make sure it is not in the zip) BEFORE zipping. Never share your key.
+
+
+STEP C — Create the public link (15 min) — details in README §9
+----------------------------------------------------------------
+[ ] Push the assignment folder to a GitHub repo (git init / add / commit / push).
+    .gitignore already excludes node_modules, .env and the database.
+[ ] render.com -> New + -> Blueprint -> pick the repo -> set GEMINI_API_KEY -> Apply.
+[ ] Wait for "Live", open the URL, repeat 2-3 questions from step B.
+[ ] Free plan notes (mention them in your submission email):
+      - first load after 15 min idle takes ~1 minute (open it yourself before sending)
+      - edits made on the live site reset to the original data on restart/redeploy
+[ ] Paste the live URL at the top of README.md (Deliverables table) and push again.
+
+
+STEP D — Make the zip (2 min)
+-----------------------------
+Do NOT include node_modules (33 MB), .env or the database. From the workspace folder (it is named vishal on disk):
+
+    cd /scratch/b23cm1035/vishal
+    rm -f assignment/growth-center/.env
+    zip -r CampusFest_Growth_Center_Priyanshu_Badal.zip assignment \
+        -x "*/node_modules/*" "*/.env" "*/growth.db*" "*.log"
+
+[ ] Unzip it somewhere else and check it has: README.md, slides/ (PDF), growth-center/, analysis/, docs/.
+    Expected size: about 7 MB.
+
+
+STEP E — What to send
+---------------------
+[ ] The PDF:  slides/CampusFest_Growth_Strategy_Priyanshu_Badal.pdf  (attach separately too)
+[ ] The live link from step C
+[ ] The GitHub link (optional but good)
+[ ] The zip from step D
+[ ] A short note, e.g.:
+      "Challenge A (attendee growth), Bengaluru. Live product: <link>. The AI analyst runs on
+       Gemini (free tier); the first load may take a minute. Setup, assumptions, calculations,
+       tests and limitations are in README.md."
+
+
+STEP F — Prepare to present (README §12 has a 5-minute talk track)
+-------------------------------------------------------------------
+[ ] Know the story: 2,050 visitors in 2025 -> commit 2,700 / aim 3,200 on the same Rs 3 lakh.
+[ ] Biggest leak: 875 registered people never came (31%).
+[ ] Paid Social lesson: looked average on cost per registration, ended at 2x cost per attendee.
+[ ] Be honest about limitations (README §11): model assumptions, fictional data, correlation not causation.
+[ ] Practise the live demo once on the deployed link.
