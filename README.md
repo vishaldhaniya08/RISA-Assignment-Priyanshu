@@ -5,10 +5,12 @@
 > the submission README (research, assumptions, calculations, data sources, prioritization framework,
 > setup, tools, testing, limitations).
 
-**Candidate:** Priyanshu Badal  ·  **Track:** Challenge A — Attendee Growth  ·  **City:** Bengaluru
+**Candidate:** Priyanshu (23045101)  ·  **Track:** Challenge A — Attendee Growth  ·  **City:** Bengaluru
 
 | Deliverable | Where |
 |---|---|
+| **Live product** | **https://campusfest-growth-center-jqo5.onrender.com** (free hosting: first load after idle takes ~1 min) |
+| Source code | https://github.com/vishaldhaniya08/RISA-Assignment-Priyanshu |
 | 1. Three-slide strategy PDF | [`slides/CampusFest_Growth_Strategy_Priyanshu_Badal.pdf`](slides/CampusFest_Growth_Strategy_Priyanshu_Badal.pdf) (PNG previews: `slides/slide-1..3.png`) |
 | 2. Working product: dashboard + campaign/task management + embedded AI analyst | [`growth-center/`](growth-center/) (run locally in 1 minute, or deploy with [`render.yaml`](render.yaml) / `Dockerfile`) |
 | 3. README (this file) | research, assumptions, calculations, framework, setup, tools, testing, limitations |
@@ -26,11 +28,11 @@
 | 3 | Analytics engine (as-of snapshots, funnel, campaign KPIs, projections) | `growth-center/src/analytics.js` | ✅ |
 | 4 | Persistence + campaign / task management + decision rules | `growth-center/src/*` | ✅ |
 | 5 | Dashboard UI (overview, funnel, campaigns, decisions, tasks, data editor) | `growth-center/public/*` | ✅ |
-| 6 | Embedded AI Growth Analyst (tool-calling, grounded, confirm-before-act) | `growth-center/src/copilot/*` | ✅ (live answers need your API key — §9) |
+| 6 | Embedded AI Growth Analyst (tool-calling, grounded, confirm-before-act) | `growth-center/src/copilot/*` | ✅ Tested live with Gemini (§10) |
 | 7 | Strategy model (base vs stretch), 5 bets, thresholds | §5–§7 + `analysis/` | ✅ |
 | 8 | Three-slide PDF | `slides/` | ✅ |
 | 9 | Testing (independent recomputation, changed-data, AI-loop tests) | `growth-center/tests/` | ✅ 16/16 pass · `npm run verify` matches |
-| 10 | Deployment to a public link | `render.yaml`, `Dockerfile` | ⏳ needs your Render/GitHub account + API key (§9) |
+| 10 | Deployment to a public link | https://campusfest-growth-center-jqo5.onrender.com | ✅ Live on Render |
 
 ---
 
@@ -383,6 +385,7 @@ against that audit (identical row and duplicate counts).
 | `npm run verify` — headline numbers recomputed from raw rows with separate, simple code vs the engine | **All match** (3,625 / 2,800 / 2,500 / 183 / 2,050 / 1,925 / 125 / ₹2,74,000 / ₹93,000) |
 | UI checked in headless Chrome at 1440 px, phone width (390 px, no horizontal scroll), light and dark | no console errors |
 | End-to-end chat flow in the browser (mock model): trace, markdown table, proposal card → Confirm → task created → dashboard refresh | passes |
+| **Live test with real Gemini (`gemini-3.8-flash`)** at 20 Mar 2025: status question → correct KPIs (1,778 regs, 55.6% of goal, run-rate 2,604, over-budget risk) via `get_overview` + `calculate`; scale/fix/stop → matches the rules engine; "create tasks" → two proposals with correct owners/evidence → Confirm → TASK created; "did that go through?" → confirmed it and flagged the unconfirmed second proposal; "attendance by gender?" → checked the data dictionary and said the data has no gender field | passes |
 
 **How a reviewer can stress-test:** change a spend row, a registration status, a person's type or a
 check-in on the Data page (or upload a modified CSV/xlsx), then reload any page or re-ask the analyst — every
@@ -392,11 +395,11 @@ number recomputes; the change log shows who changed what; *Reset to original* re
 
 ## 11. Known limitations and next steps
 
-- **Live LLM not exercised in this build environment** (no API key available here). The tool layer, loop,
-  persistence and confirmations are tested with a scripted mock; the Claude provider follows the official SDK
-  and degrades gracefully (retries without optional features if the API rejects them); the Gemini adapter
-  follows the REST `generateContent` function-calling format and replays thought signatures verbatim.
-  **First thing to do with a key:** run the demo workflow above.
+- **Free-tier Gemini is sometimes overloaded** (HTTP 503 / slow responses were observed during testing). The
+  adapter times out each request at 60 s, retries, and falls back across Flash models
+  (`gemini-3.8-flash` → `gemini-3.5-flash` → `gemini-flash-latest` → `gemini-3.1-flash-lite`); if all are busy
+  the chat shows a clear "retry in a minute" message. A paid key or the Claude provider avoids this. The Claude
+  provider is implemented with the official SDK but was not exercised live (no Claude key was available).
 - **Model assumptions are assumptions:** elasticity, bet effects, venue capacity and sponsor yields are not
   observed; they are labelled, parameterised and conservative in the base case. The 2025 data is fictional
   and the city is not named in it — transferring rates to Bengaluru is an assumption.
