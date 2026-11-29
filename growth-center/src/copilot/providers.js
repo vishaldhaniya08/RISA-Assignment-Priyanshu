@@ -14,7 +14,7 @@ export function providerConfig(env = process.env) {
   }
   if (explicit === 'gemini' || (!explicit && (env.GEMINI_API_KEY || env.GOOGLE_API_KEY))) {
     if (!(env.GEMINI_API_KEY || env.GOOGLE_API_KEY)) return { provider: null, reason: 'LLM_PROVIDER=gemini but GEMINI_API_KEY is not set.' };
-    return { provider: 'gemini', model: env.GEMINI_MODEL || 'gemini-flash-latest' };
+    return { provider: 'gemini', model: env.GEMINI_MODEL || 'gemini-3.8-flash' };
   }
   return { provider: null, reason: 'No AI provider configured. Set ANTHROPIC_API_KEY (Claude) or GEMINI_API_KEY (Google AI Studio, free tier) and restart the server.' };
 }
@@ -108,9 +108,15 @@ function toGeminiSchema(schema) {
 async function createGemini(cfg, env) {
   const key = env.GEMINI_API_KEY || env.GOOGLE_API_KEY;
   const base = env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta';
+  const fallbacks = (env.GEMINI_FALLBACK_MODELS ?? 'gemini-3.5-flash,gemini-flash-latest,gemini-3.1-flash-lite').split(',').map((m) => m.trim()).filter(Boolean);
+  const models = [...new Set([cfg.model, ...fallbacks])];
+  const timeoutMs = Number(env.GEMINI_TIMEOUT_MS || 60000);
+  const thinkingLevel = env.GEMINI_THINKING === 'off' ? null : env.GEMINI_THINKING || 'low';
+  let current = 0;
+  let usedModel = cfg.model;
   return {
     name: 'gemini',
-    model: cfg.model,
+    get model() { return usedModel; },
     userMessage: (text) => ({ role: 'user', parts: [{ text }] }),
     toolResultsMessage: (results) => ({
       role: 'user',
@@ -123,13 +129,37 @@ async function createGemini(cfg, env) {
         tools: [{ functionDeclarations: tools.map((t) => ({ name: t.name, description: t.description, parameters: toGeminiSchema(t.input_schema) })) }],
         toolConfig: { functionCallingConfig: { mode: 'AUTO' } },
       };
-      const res = await fetch(`${base}/models/${encodeURIComponent(cfg.model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-        body: JSON.stringify(body),
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(`Gemini API error ${res.status}: ${json.error?.message || res.statusText}`);
+      // Free-tier models are often overloaded (503) or slow. Each request has a timeout; busy/failed
+      // requests are retried, rotating through fallback models. Once a model answers it stays "sticky".
+      const errors = [];
+      let json = null;
+      for (let attempt = 0; attempt < models.length * 2 && !json; attempt++) {
+        const model = models[(current + Math.floor(attempt / 2)) % models.length];
+        const thinking = thinkingLevel && /^gemini-3/.test(model) ? { generationConfig: { thinkingConfig: { thinkingLevel } } } : {};
+        const ac = new AbortController();
+        const timer = setTimeout(() => ac.abort(), timeoutMs);
+        try {
+          const res = await fetch(`${base}/models/${encodeURIComponent(model)}:generateContent`, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({ ...body, ...thinking }),
+            signal: ac.signal,
+          });
+          const j = await res.json().catch(() => ({}));
+          if (res.ok) { json = j; current = models.indexOf(model); usedModel = model; break; }
+          const msg = `${model}: ${res.status} ${j.error?.message || res.statusText}`;
+          errors.push(msg);
+          if (![404, 408, 429, 500, 502, 503, 504].includes(res.status)) throw new Error(`Gemini API error — ${msg}`);
+          if (res.status === 404) attempt++; // unavailable model: skip its second try
+        } catch (e) {
+          if (e.message?.startsWith('Gemini API error')) throw e;
+          errors.push(`${model}: ${e.name === 'AbortError' ? `no response in ${timeoutMs / 1000}s` : e.message}`);
+        } finally {
+          clearTimeout(timer);
+        }
+        if (!json) await new Promise((r) => setTimeout(r, 1500 + attempt * 1000));
+      }
+      if (!json) throw new Error(`Gemini is busy or unavailable right now (tried ${models.join(', ')}). Please retry in a minute. Details: ${errors.slice(-3).join(' | ')}`);
       const cand = json.candidates?.[0];
       if (!cand?.content) {
         const why = json.promptFeedback?.blockReason || cand?.finishReason || 'no content';
